@@ -11,6 +11,7 @@
     ./folio.nix
     ./fragments.nix
     ./ghostty.nix
+    ./google-antigravity.nix
     ./helium.nix
     ./hyprland.nix
     ./jellyfin-tui.nix

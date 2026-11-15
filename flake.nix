@@ -7,17 +7,19 @@
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+    google-antigravity.url = "github:jacopone/antigravity-nix";
+    google-antigravity.inputs.nixpkgs.follows = "nixpkgs";
     helium-browser.url = "github:oxcl/nix-flake-helium-browser";
     helium-browser.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
-    dbx.url = "github:t8y2/dbx/v0.6.53";
+    dbx.url = "github:t8y2/dbx/v0.6.70";
     dbx.inputs.nixpkgs.follows = "nixpkgs";
     noctalia.url = "github:noctalia-dev/noctalia-shell/legacy-v4";
     noctalia.inputs.nixpkgs.follows = "nixpkgs";
-    noctalia5.url = "github:noctalia-dev/noctalia-shell/v5.3.0";
+    noctalia5.url = "github:noctalia-dev/noctalia-shell/v5.5.0";
     noctalia5.inputs.nixpkgs.follows = "nixpkgs";
     zen-browser.url = "github:0xc000022070/zen-browser-flake";
     zen-browser.inputs.nixpkgs.follows = "nixpkgs";
@@ -28,6 +30,7 @@
       nixpkgs,
       nix-cachyos-kernel,
       nixos-wsl,
+      google-antigravity,
       helium-browser,
       home-manager,
       nix-darwin,
@@ -149,6 +152,9 @@
               final: prev: {
                 noctalia-shell-5 = noctalia5.packages.${linuxSystem}.default;
                 dbx-desktop = dbx.packages.${linuxSystem}.dbx-desktop;
+                google-antigravity = google-antigravity.packages.${linuxSystem}.default;
+                google-antigravity-ide = google-antigravity.packages.${linuxSystem}.google-antigravity-ide;
+                google-antigravity-cli = google-antigravity.packages.${linuxSystem}.google-antigravity-cli;
               }
             )
           );
@@ -183,7 +189,15 @@
           ];
         };
         astra-darwin = home-manager.lib.homeManagerConfiguration {
-          pkgs = import nixpkgs { system = darwinSystem; };
+          pkgs = (
+            nixpkgs.legacyPackages.${darwinSystem}.extend (
+              final: prev: {
+                google-antigravity = google-antigravity.packages.${darwinSystem}.default;
+                google-antigravity-ide = google-antigravity.packages.${darwinSystem}.google-antigravity-ide;
+                google-antigravity-cli = google-antigravity.packages.${darwinSystem}.google-antigravity-cli;
+              }
+            )
+          );
           modules = [
             sops-nix.homeManagerModules.sops
             ({ ... }: {

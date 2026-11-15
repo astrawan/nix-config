@@ -5,6 +5,7 @@
     ./discord.nix
     ./eza.nix
     ./fish.nix
+    ./google-antigravity.nix
     ./jellyfin-tui.nix
     ./qbittorrent.nix
     ./lazygit.nix

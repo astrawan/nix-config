@@ -25,6 +25,7 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  services.cloudflare-warp.enable = true;
   services.cron.enable = true;
   services.fwupd.enable = true;
 
