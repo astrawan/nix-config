@@ -19,8 +19,6 @@
 
     # playmouth
     boot.consoleLogLevel = 3;
-    boot.initrd.systemd.enable = true;
-    boot.initrd.verbose = false;
     boot.kernel.sysctl = {
       "net.ipv4.ip_forward" = 0;
     };

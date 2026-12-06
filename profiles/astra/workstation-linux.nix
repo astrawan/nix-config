@@ -23,7 +23,6 @@ in
       gradia
       inkscape
       libreoffice
-      popcorntime
       remmina
       wireshark
     ];

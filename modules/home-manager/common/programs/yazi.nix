@@ -23,9 +23,9 @@ in
         ${
           if (builtins.hasAttr "full-border" config.programs.yazi.plugins) then
             ''
-              require("full-border"):setup({
-                type = ui.Border.ROUNDED,
-              })
+              require("full-border"):setup {
+                set = "rounded",
+              }
             ''
           else
             ""

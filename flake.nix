@@ -2,20 +2,20 @@
   description = "DevLive Nix Configurations";
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-26.05";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     google-antigravity.url = "github:jacopone/antigravity-nix";
     google-antigravity.inputs.nixpkgs.follows = "nixpkgs";
     helium-browser.url = "github:oxcl/nix-flake-helium-browser";
     helium-browser.inputs.nixpkgs.follows = "nixpkgs";
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
-    dbx.url = "github:t8y2/dbx/v0.6.72";
+    dbx.url = "github:t8y2/dbx/v0.6.77";
     dbx.inputs.nixpkgs.follows = "nixpkgs";
     noctalia.url = "github:noctalia-dev/noctalia-shell/legacy-v4";
     noctalia.inputs.nixpkgs.follows = "nixpkgs";
